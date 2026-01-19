@@ -1,0 +1,61 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "verve-short-drama-backend",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-09-27",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+	  {
+		"binding": "DB",
+		"database_name": "verve-short-drama-backend",
+		"database_id": "f08ffdd2-0f31-4e1f-ad73-942297e4fcf8"
+	  }
+	],
+	"kv_namespaces": [
+	  {
+		"binding": "mediakv",
+		"id": "c0ba2ac9988947c084856f198bf9c44a"
+	  }
+	],
+	"vars": { 
+        "CLOUDFLARE_ACCOUNT_ID": "oXU5u1RLVbgXtCmfqUljuQ", // hash_id for image
+        "USERFILES_BUCKET_NAME": "palpals-user-files",
+		"R2_ACCOUNT_ID": "30faf0ec81f0c64778f0b5dda1e4f87b",
+		"R2_ACCESS_KEY_ID": "ced736a8dab9f26f14911ea891c57f80",
+		"JWT_SECRET": "asdfewjekh323jh38sadf",
+		"R2_SECRET_ACCESS_KEY": "e135579d1f354afc4df385c1faf47a3c6e82293b174a4fd5c1cde0d840832fa1"
+   }
+	/**
+	 * Smart Placement
+	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+	 */
+	// "placement": {  "mode": "smart" }
+	/**
+	 * Bindings
+	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+	 * databases, object storage, AI inference, real-time communication and more.
+	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+	 */
+	/**
+	 * Environment Variables
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+	 * Note: Use secrets to store sensitive data.
+	 * https://developers.cloudflare.com/workers/configuration/secrets/
+	 */
+	// "vars": {  "MY_VARIABLE": "production_value" }
+	/**
+	 * Service Bindings (communicate between multiple Workers)
+	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+	 */
+	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+}
